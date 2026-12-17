@@ -209,7 +209,7 @@ export const dictionaries = {
       title: "Vamos conversar",
       lead: "Conte o que você precisa. A resposta vem por e-mail, de quem vai cuidar do projeto.",
       handPrefix: "Minha mão:",
-      email: "contato@agenciaallin.com.br",
+      email: "contact@go-all.in",
       phone: "+55 11 98933-8312",
       places: "São Paulo · Brasil e Miami · EUA",
       form: {
@@ -443,7 +443,7 @@ export const dictionaries = {
       title: "Let's talk",
       lead: "Tell us what you need. The reply comes by email, from the person who will run the project.",
       handPrefix: "My hand:",
-      email: "contato@agenciaallin.com.br",
+      email: "contact@go-all.in",
       phone: "+55 11 98933-8312",
       places: "São Paulo · Brazil and Miami · USA",
       form: {
