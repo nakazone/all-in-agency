@@ -2,8 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { MagneticButton } from "./MagneticButton";
-import { Logo } from "./Logo";
 import { LanguageToggle } from "./LanguageToggle";
 import { useLanguage } from "@/lib/i18n/context";
 import { legalContent, legalPaths, type LegalKey } from "@/lib/content/legal";
@@ -15,10 +13,9 @@ const underline =
   "after:absolute after:bottom-2 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:rounded-full after:bg-red-on-dark after:transition-transform after:duration-300 group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100";
 
 /**
- * Fechamento: uma chamada final com o Otto acenando, colunas de navegação, serviços e
- * contato, e a barra com os direitos, os documentos legais e o "voltar ao topo". A marca
- * d'água do ambigrama vem do layout anterior. Os links da home levam "/" para servirem
- * também nas outras páginas.
+ * Fechamento: colunas de navegação, serviços e contato, o ambigrama em tamanho cheio e a
+ * barra com os direitos, os documentos legais e o "voltar ao topo". Os links da home levam
+ * "/" para servirem também nas outras páginas.
  */
 export function Footer() {
   const { t, locale } = useLanguage();
@@ -35,41 +32,11 @@ export function Footer() {
 
   return (
     <footer className="relative overflow-hidden bg-ink text-paper">
-      {/* Marca d'água do ambigrama, decorativa. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -bottom-[6%] flex justify-center opacity-[0.06]">
-        <Image src="/brand/logo-branco.svg" alt="" width={354} height={198} unoptimized className="h-auto w-[min(92vw,1100px)]" />
-      </div>
-
       <div className="relative mx-auto max-w-[1440px] px-5 md:px-8">
-        {/* Chamada final */}
-        <div className="flex flex-col gap-8 pt-24 pb-16 md:flex-row md:items-end md:justify-between md:pt-32">
-          <div>
-            <p data-reveal className="font-display text-[clamp(40px,5vw,76px)] leading-[0.95] font-extrabold tracking-[-0.04em]">
-              {f.cta}
-            </p>
-            <div data-reveal style={{ "--i": 1 } as React.CSSProperties} className="mt-8">
-              {/* O formulário fica logo acima; aqui, o canal direto por e-mail. */}
-              <MagneticButton
-                href={`mailto:${t.contact.email}`}
-                className="inline-flex min-h-14 items-center gap-3 rounded-full bg-red px-8 text-lg font-semibold text-white transition-colors duration-200 hover:bg-red-dark"
-              >
-                {t.contact.email}
-                <span aria-hidden="true">→</span>
-              </MagneticButton>
-            </div>
-          </div>
-          <div data-reveal style={{ "--i": 2 } as React.CSSProperties} className="relative aspect-square w-40 self-end md:w-56">
-            <Image src="/otto/otto-03-aceno.png" alt="" fill sizes="224px" className="otto-float object-contain" />
-          </div>
-        </div>
-
         {/* Colunas */}
-        <div className="grid gap-12 rounded-[24px] bg-white/5 p-8 sm:grid-cols-2 md:p-10 lg:grid-cols-12 lg:gap-6">
+        <div className="grid gap-12 pt-20 sm:grid-cols-2 md:pt-28 lg:grid-cols-12 lg:gap-6">
           <div className="flex flex-col gap-5 lg:col-span-4">
-            <Link href="/" aria-label={t.nav.home} className="inline-flex min-h-11 w-fit items-center">
-              <Logo variant="light" className="h-12 w-auto" />
-            </Link>
-            <p className="max-w-[30ch] text-lg leading-[1.5] text-paper/80">{f.line}</p>
+            <p className="max-w-[24ch] font-display text-[22px] lg:text-[26px] leading-[1.15] font-extrabold tracking-[-0.02em]">{f.line}</p>
             <LanguageToggle className="w-fit" />
           </div>
 
@@ -120,6 +87,18 @@ export function Footer() {
               <li className="pt-2 text-[15px] text-paper/70">{t.contact.places}</li>
             </ul>
           </div>
+        </div>
+
+        {/* O ambigrama fecha a página em tamanho cheio. Com o mouse em cima, gira e continua legível. */}
+        <div className="group/mark flex justify-center py-20 md:py-28" aria-hidden="true">
+          <Image
+            src="/brand/logo-negativo.svg"
+            alt=""
+            width={354}
+            height={198}
+            unoptimized
+            className="h-auto w-full max-w-[820px] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.2,1)] motion-safe:group-hover/mark:rotate-180"
+          />
         </div>
 
         {/* Barra final */}

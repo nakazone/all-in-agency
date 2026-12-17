@@ -1,16 +1,21 @@
 "use client";
 
 import Image from "next/image";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useLanguage } from "@/lib/i18n/context";
 import { useHand } from "@/lib/hand";
+import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 
-// Poses do Otto na faixa do contato (repetida duas vezes para o laço contínuo).
+// Poses do Otto na faixa do contato (repetida para cobrir telas largas durante a rolagem).
 const strip = [
   "otto-02-boas-vindas", "otto-21-preto-assinatura", "otto-09-pensativo", "otto-12-comemorando",
   "otto-22-preto-acolhe", "otto-11-explicando", "otto-15-focado-criando", "otto-23-preto-curioso",
   "otto-04-aponta-direita", "otto-16-ouvindo", "otto-10-curioso", "otto-18-flutuando",
 ];
+
+// Fundos claros e em carvão: o Otto vermelho não se perde no campo vermelho.
+const stripTones = ["bg-paper", "bg-petroleo-soft", "bg-white", "bg-[#a9cdd4]"];
 
 type Errors = {
   name?: string;
@@ -26,6 +31,10 @@ const CAPTURE_URL = process.env.NEXT_PUBLIC_CAPTURE_URL;
 export function Contact() {
   const { t, locale } = useLanguage();
   const { hand } = useHand();
+  const reduced = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
+  const stripX = useTransform(scrollYProgress, [0, 1], ["-4%", "-34%"]);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -121,28 +130,28 @@ export function Contact() {
     ) : null;
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="overflow-hidden bg-red pt-12 pb-24 text-white md:pb-28">
-      {/* Faixa de poses do Otto: decorativa, passa devagar e pausa com o mouse ou o foco. */}
-      <div className="marquee" aria-hidden="true">
-        <div className="marquee-track flex w-max gap-3">
+    <section id="contact" ref={sectionRef} aria-labelledby="contact-title" className="overflow-hidden bg-red pt-12 pb-24 text-white md:pb-28">
+      {/* Faixa de poses do Otto: decorativa, anda com a rolagem da página e nunca sozinha. */}
+      <div className="overflow-hidden" aria-hidden="true">
+        <motion.div className="flex w-max gap-3" style={reduced ? undefined : { x: stripX }}>
           {[...strip, ...strip].map((pose, i) => (
-            <div key={i} className="relative h-[110px] w-[110px] shrink-0 rounded-[24px] bg-white/10 md:h-[150px] md:w-[150px]">
-              <Image src={`/otto/sm/${pose}.png`} alt="" fill sizes="150px" className="object-contain p-2" />
+            <div key={i} className={`relative h-[110px] shrink-0 overflow-hidden rounded-[24px] md:h-[170px] ${i % 3 === 1 ? "w-[150px] md:w-[230px]" : "w-[110px] md:w-[170px]"} ${stripTones[i % stripTones.length]}`}>
+              <Image src={`/otto/sm/${pose}.png`} alt="" fill sizes="230px" className="object-contain p-2" />
             </div>
           ))}
-        </div>
+        </motion.div>
       </div>
 
       <div className="mx-auto mt-16 grid max-w-[1440px] gap-12 px-5 md:mt-20 md:grid-cols-12 md:gap-6 md:px-8">
-        <div className="md:col-span-5">
-          <h2 id="contact-title" data-reveal className="font-display text-[clamp(40px,5vw,76px)] leading-[0.95] font-extrabold tracking-[-0.04em]">
+        <div className="md:col-span-4">
+          <h2 id="contact-title" data-reveal className="font-display text-[clamp(40px,6.2vw,96px)] leading-[0.93] font-extrabold tracking-[-0.045em]">
             {t.contact.title}
           </h2>
           <p data-reveal style={{ "--i": 1 } as React.CSSProperties} className="mt-6 max-w-[40ch] text-lg leading-[1.55]">
             {t.contact.lead}
           </p>
-          {/* Contato direto ao lado do Otto ouvindo. */}
-          <div className="mt-10 flex items-end justify-between gap-6">
+          {/* Contato direto. */}
+          <div className="mt-10">
             <div data-reveal style={{ "--i": 2 } as React.CSSProperties} className="flex flex-col gap-1 text-lg">
               <a href={`mailto:${t.contact.email}`} className="inline-flex min-h-11 w-fit items-center font-semibold break-all underline underline-offset-4 hover:no-underline">
                 {t.contact.email}
@@ -152,13 +161,10 @@ export function Contact() {
               </a>
               <p className="mt-2 text-[15px]">{t.contact.places}</p>
             </div>
-            <div data-reveal style={{ "--i": 3 } as React.CSSProperties} className="relative hidden aspect-square w-[34%] shrink-0 md:block">
-              <Image src="/otto/otto-16-ouvindo.png" alt="" fill sizes="16vw" className="otto-float object-contain" />
-            </div>
           </div>
         </div>
 
-        <div className="md:col-span-6 md:col-start-7">
+        <div className="md:col-span-7 md:col-start-6">
           {success ? (
             <div role="status" className="rounded-[24px] bg-ink p-8 text-paper md:p-10">
               <p className="font-display text-[24px] leading-[1.2] font-extrabold">{t.contact.form.success}</p>

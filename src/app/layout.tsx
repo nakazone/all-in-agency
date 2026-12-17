@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 // globals.css primeiro: declara a ordem das camadas de CSS antes do tema Astryx.
 import "./globals.css";
 import { Providers } from "@/components/Providers";
+import { SITE_URL } from "@/lib/site";
 
 // Fontes da referência da marca (variáveis, licença OFL em ./fonts).
 const bricolage = localFont({
@@ -19,31 +20,28 @@ const geist = localFont({
   display: "swap",
 });
 
+const title = "All In | Websites, landing pages and web apps";
+const description =
+  "All In builds websites, landing pages and web applications that connect your digital presence, operations and customer intake, in English and Portuguese.";
+
+// A imagem de compartilhamento vem de app/opengraph-image.png.
 export const metadata: Metadata = {
-  title: "All In | Websites, landing pages and web apps",
-  description:
-    "All In builds websites, landing pages and web applications that connect your digital presence, operations and customer intake, in English and Portuguese.",
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
   icons: {
     icon: "/logo-dark.png",
     apple: "/apple-icon.png",
   },
   openGraph: {
-    title: "All In — Digital Agency",
-    description:
-      "We build websites, landing pages, and web apps for brands in Brazil and the USA.",
+    title,
+    description,
     type: "website",
     locale: "en_US",
     alternateLocale: ["pt_BR"],
     siteName: "All In",
-    images: [{ url: "/logo-dark.png", width: 805, height: 411, alt: "All In" }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "All In — Digital Agency",
-    description:
-      "High-performance websites, landing pages, and web applications.",
-    images: ["/logo-dark.png"],
-  },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

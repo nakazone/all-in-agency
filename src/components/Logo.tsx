@@ -8,7 +8,7 @@ type LogoProps = {
    */
   variant?: "light" | "dark" | "mono-light";
   className?: string;
-  priority?: boolean;
+  preload?: boolean;
 };
 
 // Vetores originais do ambigrama (referência da marca). Não recolorir nem redesenhar.
@@ -21,7 +21,7 @@ const SOURCES = {
 export function Logo({
   variant = "light",
   className = "",
-  priority = false,
+  preload = false,
 }: LogoProps) {
   return (
     <Image
@@ -29,7 +29,7 @@ export function Logo({
       alt="All In"
       width={354}
       height={198}
-      priority={priority}
+      preload={preload}
       unoptimized
       className={`object-contain ${className}`}
     />
