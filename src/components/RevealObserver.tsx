@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 /**
- * Liga as entradas das seções: cada elemento com data-reveal ganha "is-in" ao entrar
+ * Liga as entradas das seções: cada elemento com data-reveal ganha data-in ao entrar
  * na tela, uma vez. O estado escondido vive só no CSS (com JavaScript e sem movimento
  * reduzido), então sem script o conteúdo já está visível.
  */
@@ -14,7 +14,8 @@ export function RevealObserver() {
       (entries) => {
         for (const e of entries) {
           if (e.isIntersecting) {
-            e.target.classList.add("is-in");
+            // Atributo, e não classe: o React reescreve className quando o estado muda e apagaria a marca.
+            e.target.setAttribute("data-in", "");
             io.unobserve(e.target);
           }
         }

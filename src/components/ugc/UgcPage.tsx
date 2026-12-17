@@ -37,7 +37,7 @@ export function UgcPage() {
             </div>
           </div>
           <div data-reveal style={delay(2)} className="relative mx-auto aspect-square w-[60%] md:col-span-4 md:col-start-9 md:w-full">
-            <Image src="/otto/otto-15-focado-criando.png" alt="" fill priority sizes="(min-width: 768px) 30vw, 60vw" className="otto-float object-contain" />
+            <Image src="/otto/otto-15-focado-criando.png" alt="" fill preload sizes="(min-width: 768px) 30vw, 60vw" className="otto-float object-contain" />
           </div>
         </div>
       </section>

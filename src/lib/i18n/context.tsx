@@ -6,7 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import { dictionaries, type Dictionary, type Locale } from "./dictionaries";
@@ -21,23 +21,43 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 const STORAGE_KEY = "allin-locale";
 
+// O idioma escolhido vive fora do React: o servidor sempre entrega inglês e o navegador troca
+// depois de montar. A memória cobre navegadores que bloqueiam o armazenamento.
+let chosen: Locale | null = null;
+const listeners = new Set<() => void>();
+
+const subscribe = (notify: () => void) => {
+  listeners.add(notify);
+  return () => {
+    listeners.delete(notify);
+  };
+};
+
+const readLocale = (): Locale => {
+  if (chosen) return chosen;
+  try {
+    chosen = window.localStorage.getItem(STORAGE_KEY) === "pt" ? "pt" : "en";
+  } catch {
+    chosen = "en";
+  }
+  return chosen;
+};
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("en");
+  const locale = useSyncExternalStore<Locale>(subscribe, readLocale, () => "en");
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY) as Locale | null;
-    if (stored === "pt" || stored === "en") {
-      setLocaleState(stored);
-    }
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.lang = locale;
+    document.documentElement.lang = locale === "pt" ? "pt-BR" : "en";
   }, [locale]);
 
   const setLocale = useCallback((next: Locale) => {
-    setLocaleState(next);
-    window.localStorage.setItem(STORAGE_KEY, next);
+    chosen = next;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // Sem armazenamento, a escolha vale só para esta visita.
+    }
+    listeners.forEach((notify) => notify());
   }, []);
 
   const value = useMemo(

@@ -45,7 +45,7 @@ export function Header({ ctaHref = "/#contact" }: { ctaHref?: string }) {
       <header className="sticky top-0 z-50 bg-ink text-paper">
         <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-6 px-5 md:px-8">
           <Link href="/" className="relative z-10 inline-flex min-h-11 items-center" aria-label={t.nav.home}>
-            <Logo variant="light" priority className="h-9 w-auto" />
+            <Logo variant="light" preload className="h-9 w-auto" />
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label={t.nav.primary}>
